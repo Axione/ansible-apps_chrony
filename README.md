@@ -49,7 +49,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `chrony_ntp_servers` | 4 public NTP sources (Cloudflare, Google, NIST, PTB) | List of `{server, options}` entries rendered as `server`/`pool` directives. Each `options` entry is `{option, val}` (e.g. `iburst`, `minpoll 8`, `maxpoll 10`). |
 | `chrony_local_stratum` | `0` | Stratum advertised when no external source is reachable. `0` disables the `local stratum` directive (client mode); set to e.g. `10` to let this host serve time to others during an upstream outage (server mode). |
 | `chrony_makestep` | `"1 -1"` | Step the clock instead of slewing if the offset is larger than the first value, limited to the first N clock updates (`-1` = unlimited). |
-| `chrony_minsources` | `2` | Minimum number of agreeing sources required before the clock is updated (`minsources`). |
+| `chrony_minsources` | `2` | Minimum number of agreeing sources required before the clock is updated (`minsources`). Limited to the number of servers, unless there is a pool: with fewer servers, chrony would never synchronise. |
 | `chrony_burst_enabled` | `false` | Add the `burst` option to every source: up to 4 requests are sent when a good measurement cannot be made. Do not use it with public servers. |
 
 ### Access control

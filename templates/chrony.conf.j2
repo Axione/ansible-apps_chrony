@@ -40,7 +40,9 @@ dumponexit
 local stratum {{ chrony_local_stratum }}
 {% endif %}
 {% if chrony_minsources is defined and chrony_minsources > 0 %}
-minsources {{ chrony_minsources }}
+{# With fewer servers than minsources, chrony never synchronises. A pool gives several servers #}
+{% set pools = chrony_ntp_servers | selectattr('type', 'defined') | selectattr('type', 'equalto', 'pool') | list %}
+minsources {{ chrony_minsources if pools | length > 0 else [chrony_minsources, [chrony_ntp_servers | length, 1] | max] | min }}
 {% endif %}
 {% if chrony_cmdport is defined %}
 cmdport {{ chrony_cmdport }}
